@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="335" viewBox="0 0 860 335" font-family="Helvetica, Arial, sans-serif" font-size="11.5">
+  <rect width="860" height="335" fill="#ffffff"/>
+  <text x="22" y="26" font-size="14.5" font-weight="bold" fill="#1f2937">catmed: Zero-Archive PubMed Citation Verification &amp; Tool-Restricted Owner Triage</text>
+
+  <!-- Panel A: Continuous PubMed Excerpt Verification -->
+  <rect x="22" y="42" width="465" height="258" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="63" font-size="12" font-weight="bold" fill="#0f172a">A. Every commit rebuilds &amp; verifies from scratch (zero cached trust)</text>
+
+  <!-- Step boxes -->
+  <rect x="36" y="78" width="132" height="66" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="102" y="97" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">1. Corpus Scan</text>
+  <text x="102" y="114" text-anchor="middle" font-size="9.6" fill="#475569">27 KB topics +</text>
+  <text x="102" y="129" text-anchor="middle" font-size="9.6" fill="#475569">4 ZH owner guides</text>
+
+  <path d="M168,111 L186,111 L180,106 M186,111 L180,116" fill="none" stroke="#475569" stroke-width="1.6"/>
+
+  <rect x="188" y="78" width="136" height="66" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="256" y="97" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1d4ed8">2. Live PubMed Fetch</text>
+  <text x="256" y="114" text-anchor="middle" font-size="9.6" fill="#1e40af">261 cited PMIDs</text>
+  <text x="256" y="129" text-anchor="middle" font-size="9.6" fill="#1e40af">SHA-256 verified</text>
+
+  <path d="M324,111 L342,111 L336,106 M342,111 L336,116" fill="none" stroke="#475569" stroke-width="1.6"/>
+
+  <rect x="344" y="78" width="129" height="66" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="408" y="97" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#047857">3. Byte-Exact Leg 1</text>
+  <text x="408" y="114" text-anchor="middle" font-size="9.6" fill="#065f46">938 verbatim quotes</text>
+  <text x="408" y="129" text-anchor="middle" font-size="9.6" fill="#065f46">0 unmatched</text>
+
+  <!-- Fault injection & structural hygiene -->
+  <rect x="36" y="158" width="437" height="60" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="48" y="177" font-size="10.5" font-weight="bold" fill="#b91c1c">4. Mandatory Fault Injection (`dr_drill.py self-test`)</text>
+  <text x="48" y="194" font-size="9.8" fill="#334155">Deliberately corrupts one archived PubMed record per run — CI FAILS unless</text>
+  <text x="48" y="208" font-size="9.8" fill="#334155">Leg 1 raises a new mismatch attributable to the injected corruption.</text>
+
+  <rect x="36" y="228" width="437" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="48" y="246" font-size="10.5" font-weight="bold" fill="#0f766e">5. Offline Structural Hygiene (`check_kb_hygiene.py`, 11 gates)</text>
+  <text x="48" y="263" font-size="9.6" fill="#475569" font-family="Menlo, Consolas, monospace">orphans · empty-blocks · coverage · stale-pdf · stale-translation</text>
+  <text x="48" y="277" font-size="9.6" fill="#475569" font-family="Menlo, Consolas, monospace">agents-sync · kb-index · pii · docs-xref · search-log · scope</text>
+
+  <!-- Panel B: Deliberately Tool-Restricted Triage Boundary -->
+  <rect x="503" y="42" width="335" height="258" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="517" y="63" font-size="12" font-weight="bold" fill="#0f172a">B. Architectural capability boundary</text>
+
+  <rect x="517" y="78" width="307" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="529" y="97" font-size="10.5" font-weight="bold" fill="#1e293b">Production agent (`medical`)</text>
+  <text x="529" y="114" font-size="9.6" fill="#475569">Used by maintainers to draft &amp; cross-check:</text>
+  <text x="529" y="131" font-size="9.5" fill="#0369a1" font-family="Menlo, Consolas, monospace">PubMed · ClinicalTrials · ChEMBL · bioRxiv</text>
+  <text x="529" y="148" font-size="9.5" fill="#475569">Output gated by `rebuild_references.py` &amp; CI</text>
+
+  <rect x="517" y="182" width="307" height="104" rx="6" fill="#0f172a"/>
+  <text x="529" y="202" font-size="10.5" font-weight="bold" fill="#f8fafc">Owner-facing agent (`cat-owner-triage`)</text>
+  <rect x="529" y="211" width="166" height="19" rx="3" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="612" y="224" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#38bdf8" font-family="Menlo, Consolas, monospace">tools: Read, Grep, Glob</text>
+  <text x="529" y="246" font-size="9.6" fill="#cbd5e1">NO web search · NO PubMed · NO shell.</text>
+  <text x="529" y="262" font-size="9.6" fill="#fca5a5">Answers strictly from verified KB files,</text>
+  <text x="529" y="276" font-size="9.6" fill="#fca5a5">or explicitly declines out-of-scope topics.</text>
+
+  <text x="22" y="321" font-size="10.5" fill="#6b7280">Constraint enforced by architecture &amp; CI rather than prose · Standard-library Python 3.9+ verification suite</text>
+</svg>
