@@ -25,6 +25,24 @@
 > ⚠️ **医療アドバイスではありません。** 本リポジトリの内容は、獣医師と選択肢を検討するための文献参照資料です。診断・処方・獣医師の代替にはなりません。
 > ⚠️ **不是医疗建议。** 所有内容是供你与执业兽医共同审阅的循证参考，不下诊断、不开处方、不能替代兽医。
 
+## Quick Demo (Input → Verification → Rendered Output)
+
+| Step | Clickable sample file(s) | Format & contents |
+| :--- | :--- | :--- |
+| **Input (Markdown + Excerpts)** | [`guides/feline-ckd-owner-guide.zh.md`](guides/feline-ckd-owner-guide.zh.md) · [`guides/feline-emergency-owner-guide.zh.md`](guides/feline-emergency-owner-guide.zh.md) | Owner-facing clinical guides with inline PubMed IDs and verbatim `## 原文摘录` evidence blocks |
+| **Verification Output** | [`assets/demo/verification_output.txt`](assets/demo/verification_output.txt) | 10-gate corpus hygiene check (`0` orphan citations, `0` empty blocks, `0` PII) + archive restore self-test |
+| **Deliverables (PDF + Web)** | [`guides/feline-ckd-owner-guide.zh.pdf`](guides/feline-ckd-owner-guide.zh.pdf) · [`guides/feline-emergency-owner-guide.zh.pdf`](guides/feline-emergency-owner-guide.zh.pdf) | Print-ready clinic PDFs + zero-Git static web portal (`tools/build_site.py` → `https://polyketide.github.io/catmed/`) |
+
+```bash
+python3 tools/check_kb_hygiene.py all
+python3 tools/dr_drill.py self-test
+python3 tools/build_site.py --out ./_site
+```
+
+![catmed rendered Chinese owner-facing web portal preview](assets/demo/web_portal_preview.png)
+
+![catmed citation hygiene and disaster-recovery drill CLI output](assets/demo/terminal_demo.png)
+
 ```
 guides/                    # THE PRODUCT — owner-facing, Chinese, Markdown + PDF
   ├── feline-emergency-owner-guide.zh.{md,pdf}          # start here: is this an emergency?

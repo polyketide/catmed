@@ -1,0 +1,15 @@
+=== python3 tools/check_kb_hygiene.py all ===
+KB_HYGIENE scope: PASS
+KB_HYGIENE orphans: PASS
+KB_HYGIENE empty-blocks: PASS
+KB_HYGIENE coverage: PASS
+KB_HYGIENE stale-pdf: PASS
+KB_HYGIENE stale-translation: PASS
+KB_HYGIENE agents-sync: PASS
+KB_HYGIENE kb-index: PASS
+KB_HYGIENE pii: PASS
+KB_HYGIENE docs-xref: PASS
+KB_HYGIENE search-log: PASS
+
+=== python3 tools/dr_drill.py self-test ===
+DR_SELFTEST: PASS (injected corruption in PMID 10451728 produced 1 new unmatched excerpt(s); baseline had 0 unrelated)
